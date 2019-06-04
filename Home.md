@@ -1,3 +1,5 @@
+**Outdated**
+
 An example implementation of the I/O interface in the framework:
 ```
 package example
@@ -51,3 +53,4 @@ class ExampleIO extends ChessIO {
 }
 ```
 version: [Update #23](https://github.com/SlaynAndKorpil/Chess/commit/9207e45efab747fdd2870f37317743bafb67ca47)
+**Outdated**
