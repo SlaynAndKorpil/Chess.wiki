@@ -8,7 +8,7 @@ import chess.framework.javaInterfacing.JChessIO;
 import chess.framework.javaInterfacing.Reactions.*;
 import static chess.framework.javaInterfacing.JInput.*;
 
-// extends JChessIO to serve as a controller/  for in- and output
+// extends JChessIO to serve as a controller for in- and output
 public class TestImpl extends JChessIO {
     public TestImpl() {
         super();
