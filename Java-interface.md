@@ -2,13 +2,15 @@ An example implementation of the I/O interface in the framework via java:
 ```
 package test.test;
 
+import chess.framework.FileOperationError.FileNotFoundError;
+import chess.framework.FileOperationError.FileOperationError;
 import chess.framework.Input.Input;
 import chess.framework.*;
 import chess.framework.javaInterfacing.JChessIO;
 import chess.framework.javaInterfacing.Reactions.*;
+
 import static chess.framework.javaInterfacing.JInput.*;
 
-// extends JChessIO to serve as a controller for in- and output
 public class TestImpl extends JChessIO {
     public TestImpl() {
         super();
@@ -20,7 +22,7 @@ public class TestImpl extends JChessIO {
             String result = event.result().toString();
             System.out.println("game ended with " + result);
         }));
-        addReaction(new ShowDrawOfferReaction(event -> System.out.println("show draw offer: " + event.toString())));
+        addReaction(new ShowDrawOfferReaction(event -> System.out.println("Your opponent offered a draw. Do you want to accept it?")));
         addReaction(new RemoveDrawOfferReaction(x -> System.out.println("remove draw offer: " + x.toString())));
 
         // giving input (e.g. moving from d2 to d4)
@@ -36,18 +38,27 @@ public class TestImpl extends JChessIO {
 
 
         // testing for piece types
-        if (p instanceof Pawn) System.out.println(sq + "is a pawn");
+        if (p instanceof Pawn) System.out.println(sq + " is a pawn");
         else System.out.println(sq + "is a " + p);
 
         // getting color from that piece
         Color c = p.color();
 
         // Saving...
-        save("C:\\Users\\user\\Documents\\javaTestSave.save");
+        try {
+            save("C:\\Users\\user\\Documents\\javaTestSave.save");
+            System.out.println("Successfully saved game.");
+        }
+        catch (FileNotFoundError fnfe) {
+            System.err.println(fnfe.getMessage());
+        }
 
         // ... and loading boards.
-        try { load("C:\\Users\\user\\Documents\\javaTestSave.save"); }
-        catch (Throwable e) {
+        try {
+            load("C:\\Users\\user\\Documents\\javaTestSave.save");
+            System.out.println("Successfully loaded.");
+        }
+        catch (FileOperationError e) {
             System.err.println(e.getMessage());
         }
     }
